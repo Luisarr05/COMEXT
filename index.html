@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMEXT - Portal Corporativo BBVA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES OFICIALES DEL MANUAL DE MARCA BBVA (IDÉNTICAS A INDEX.HTML)
+       ========================================================================== */
+    .ct-master-wrap {
+      --bbva-sand: #F7F8F8;
+      --bbva-serene: #85C8FF;
+      --bbva-electric: #001391;
+      --bbva-midnight: #070E46;
+      --bbva-white: #FFFFFF;
+
+      --bbva-gray-100: #E2E5E9;
+      --bbva-gray-200: #C8CDD4;
+      --bbva-gray-300: #B0B7C0;
+      --bbva-gray-600: #4A5262;
+
+      --bbva-accent-yellow: #FFE761;
+      --bbva-accent-aqua: #8CE8EA;
+      --ct-teal-box: #1E8E8D;
+      --ct-teal-dark: #007A87;
+
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--bbva-midnight);
+      background-color: var(--bbva-white);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+    }
+
+    .ct-master-wrap *, 
+    .ct-master-wrap *::before, 
+    .ct-master-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    .ct-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .ct-divider-dashed {
+      border: 0;
+      border-top: 1px dashed var(--bbva-gray-300);
+      margin: 36px auto;
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍA BBVA (GEORGIA + ARIAL)
+       ========================================================================== */
+    .ct-serif {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--bbva-electric);
+    }
+
+    .ct-serif-large {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-weight: 700;
+      line-height: 0.96;
+    }
+
+    .ct-hl-cyan {
+      color: var(--ct-teal-dark);
+      font-weight: 700;
+    }
+
+    .ct-hl-blue {
+      color: var(--bbva-electric);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       BOTONES PÍLDORA COMPACTOS CON EFECTO SHINE
+       ========================================================================== */
+    .ct-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: auto;
+      padding: 9px 22px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.26s ease, box-shadow 0.26s ease, background-color 0.26s ease, border-color 0.26s ease;
+      z-index: 1;
+    }
+
+    .ct-btn-royal {
+      background-color: var(--bbva-electric);
+      color: var(--bbva-sand);
+      border: 1px solid var(--bbva-electric);
+      box-shadow: 0 4px 12px rgba(0, 19, 145, 0.2);
+    }
+
+    .ct-btn-royal:hover {
+      background-color: var(--bbva-midnight);
+      color: var(--bbva-white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(7, 14, 70, 0.32);
+    }
+
+    .ct-btn-outline {
+      background-color: var(--bbva-white);
+      color: var(--bbva-electric);
+      border: 1.5px solid var(--bbva-serene);
+    }
+
+    .ct-btn-outline:hover {
+      background-color: var(--bbva-electric);
+      color: var(--bbva-white);
+      border-color: var(--bbva-electric);
+      transform: translateY(-2px);
+    }
+
+    .ct-btn-glow-special {
+      background: linear-gradient(135deg, var(--bbva-electric) 0%, var(--bbva-midnight) 100%);
+      color: var(--bbva-sand) !important;
+      border: 2px solid var(--bbva-accent-aqua);
+      box-shadow: 0 0 16px rgba(140, 232, 234, 0.65), 0 4px 12px rgba(0, 19, 145, 0.3);
+      animation: ct-glow-pulse 2.4s infinite ease-in-out;
+    }
+
+    .ct-btn-glow-special i {
+      color: var(--bbva-accent-yellow);
+    }
+
+    .ct-btn-glow-special:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--bbva-accent-yellow);
+    }
+
+    @keyframes ct-glow-pulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(140, 232, 234, 0.5), 0 4px 12px rgba(0, 19, 145, 0.28); }
+      50% { box-shadow: 0 0 24px rgba(133, 200, 255, 0.9), 0 6px 18px rgba(0, 19, 145, 0.45); }
+    }
+
+    .ct-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+      transform: skewX(-25deg);
+      z-index: 2;
+    }
+
+    .ct-btn:hover::before {
+      animation: ct-shine-hover 0.75s ease-in-out;
+    }
+
+    .ct-btn-periodic::before,
+    .ct-btn-glow-special::before {
+      animation: ct-shine-loop 3.2s infinite;
+    }
+
+    @keyframes ct-shine-hover {
+      0% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes ct-shine-loop {
+      0%, 65% { left: -130%; }
+      90%, 100% { left: 160%; }
+    }
+
+    /* ==========================================================================
+       HERO BANNER Y BARRA SUPERIOR STICKY
+       ========================================================================== */
+    .ct-hero-banner {
+      position: relative;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: var(--bbva-midnight);
+      background-image: 
+        linear-gradient(180deg, rgba(7, 14, 70, 0.58) 0%, rgba(0, 19, 145, 0.52) 100%),
+        url('landmark-bbva-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 4px solid var(--bbva-serene);
+    }
+
+    .ct-hero-title {
+      position: relative;
+      z-index: 2;
+      color: var(--bbva-sand);
+      font-size: clamp(2.8rem, 6vw, 78px);
+      margin: 0;
+      letter-spacing: 0.03em;
+      text-shadow: 0 3px 14px rgba(7, 14, 70, 0.45);
+    }
+
+    .ct-top-pillbar {
+      background: rgba(247, 248, 248, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--bbva-gray-100);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .ct-top-pillbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .ct-top-pillbar .ct-btn {
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.81rem;
+    }
+
+    /* ==========================================================================
+       SECCIONES BASE Y VIDEOS 100% TRANSPARENTES SOBRE BLANCO PURO
+       ========================================================================== */
+    .ct-section-white {
+      padding: 60px 0;
+      background-color: var(--bbva-white);
+      scroll-margin-top: 68px;
+    }
+
+    .ct-section-sand {
+      padding: 58px 0 64px;
+      background-color: var(--bbva-sand);
+      border-top: 2px solid var(--bbva-gray-100);
+      border-bottom: 2px solid var(--bbva-gray-100);
+      scroll-margin-top: 68px;
+    }
+
+    .ct-split-right-video {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .ct-split-left-video {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .ct-transparent-video-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--bbva-white);
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .ct-transparent-video {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background-color: var(--bbva-white);
+      mix-blend-mode: multiply;
+      filter: brightness(1.11) contrast(1.09) saturate(1.05);
+      -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 96%);
+      pointer-events: none;
+    }
+
+    .ct-kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 19, 145, 0.08);
+      color: var(--bbva-electric);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .ct-block-title {
+      font-size: 2.2rem;
+      margin: 0 0 12px;
+    }
+
+    .ct-block-desc {
+      font-size: 0.97rem;
+      color: var(--bbva-midnight);
+      line-height: 1.65;
+      margin: 0 0 18px;
+      text-align: justify;
+    }
+
+    /* Visor limpio de PDF */
+    .ct-doc-viewer-card {
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      border-bottom: 4px solid var(--bbva-serene);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(7, 14, 70, 0.06);
+    }
+
+    .ct-section-sand .ct-doc-viewer-card {
+      background: var(--bbva-white);
+    }
+
+    .ct-doc-frame-wrap {
+      width: 100%;
+      height: 245px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bbva-midnight);
+    }
+
+    .ct-doc-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--bbva-white);
+    }
+
+    .ct-doc-viewer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 6px 2px;
+      font-size: 0.83rem;
+    }
+
+    .ct-doc-viewer-footer span {
+      color: var(--bbva-gray-600);
+      font-weight: 700;
+    }
+
+    .ct-doc-fullscreen-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--bbva-electric);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ct-doc-fullscreen-link:hover {
+      color: var(--ct-teal-dark);
+      text-decoration: underline;
+    }
+
+    /* Fila compacta de Micrositio + Cápsula de Manuales (idéntica a index.html) */
+    .ct-actions-inline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ct-manual-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 18px 9px 12px;
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      border-radius: 50px;
+      text-decoration: none;
+      color: var(--bbva-electric);
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ct-manual-pill-link:hover {
+      background: var(--bbva-white);
+      border-color: var(--bbva-electric);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 19, 145, 0.11);
+    }
+
+    .ct-manual-pill-link img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .ct-manual-pill-link strong {
+      font-size: 0.86rem;
+      color: var(--bbva-electric);
+    }
+
+    /* ==========================================================================
+       BLOQUE 2: GARANTÍA NAFIN (MATRIZ EJECUTIVA EN HTML NATIVO + DOCS)
+       ========================================================================== */
+    .ct-nafin-top-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .ct-nafin-top-text {
+      max-width: 740px;
+    }
+
+    .ct-nafin-top-text p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--bbva-midnight);
+      line-height: 1.62;
+    }
+
+    /* Matriz nativa que recrea con nitidez el diagrama de NAFIN Garantías Automáticas */
+    .ct-nafin-program-shell {
+      background: var(--bbva-white);
+      border: 1px solid var(--bbva-gray-200);
+      border-top: 5px solid var(--ct-teal-box);
+      border-radius: 18px;
+      padding: 24px 26px 26px;
+      box-shadow: 0 12px 30px rgba(7, 14, 70, 0.06);
+      margin-bottom: 30px;
+    }
+
+    .ct-nafin-shell-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--bbva-gray-100);
+    }
+
+    .ct-nafin-shell-header h3 {
+      font-family: Georgia, serif;
+      font-size: 1.38rem;
+      color: var(--bbva-electric);
+      margin: 0;
+    }
+
+    .ct-nafin-kpi-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ct-kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bbva-midnight);
+      color: var(--bbva-sand);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--bbva-serene);
+    }
+
+    .ct-kpi-badge i {
+      color: var(--bbva-accent-yellow);
+    }
+
+    .ct-nafin-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ct-nafin-tile {
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-100);
+      border-left: 4px solid var(--ct-teal-box);
+      border-radius: 12px;
+      padding: 15px 17px;
+      transition: transform 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
+    }
+
+    .ct-nafin-tile:hover {
+      transform: translateY(-3px);
+      background: #F3FAFA;
+      border-color: var(--ct-teal-box);
+    }
+
+    .ct-nafin-tile h4 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ct-teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ct-nafin-tile p,
+    .ct-nafin-tile ul {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--bbva-midnight);
+      line-height: 1.48;
+    }
+
+    .ct-nafin-tile ul {
+      padding-left: 16px;
+    }
+
+    .ct-nafin-legend-note {
+      margin-top: 14px;
+      background: rgba(30, 142, 141, 0.1);
+      border: 1px solid rgba(30, 142, 141, 0.28);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.87rem;
+      color: var(--bbva-midnight);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ct-nafin-legend-note i {
+      color: var(--ct-teal-dark);
+    }
+
+    /* Fila inferior de NAFIN: Visor 2.pdf a la izquierda + 3 Tarjetas con íconos distintos a la derecha */
+    .ct-nafin-bottom-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .ct-nafin-Bottom-Viewer {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ct-trio-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .ct-direct-card {
+      background: var(--bbva-white);
+      border: 1px solid var(--bbva-gray-100);
+      border-bottom: 4px solid var(--bbva-serene);
+      border-radius: 14px;
+      padding: 22px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--bbva-midnight);
+      box-shadow: 0 6px 16px rgba(7, 14, 70, 0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .ct-direct-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--bbva-electric);
+      box-shadow: 0 16px 32px rgba(0, 19, 145, 0.14);
+    }
+
+    .ct-direct-card img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 14px rgba(7, 14, 70, 0.12));
+      transition: transform 0.32s ease;
+    }
+
+    .ct-direct-card:hover img {
+      transform: scale(1.09) translateY(-2px);
+    }
+
+    .ct-direct-card h4 {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.25;
+      color: var(--bbva-electric);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       BLOQUE 3: GARANTÍA FIRA + VIDEO TRANSPARENTE + SUPER-CARDS LUMINOSAS
+       ========================================================================== */
+    .ct-super-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .ct-finance-super-card {
+      position: relative;
+      background: linear-gradient(135deg, var(--bbva-midnight) 0%, var(--bbva-electric) 100%);
+      color: var(--bbva-sand);
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-decoration: none;
+      border: 2px solid var(--bbva-serene);
+      box-shadow: 0 0 22px rgba(133, 200, 255, 0.38), 0 14px 30px rgba(7, 14, 70, 0.28);
+      overflow: hidden;
+      animation: ct-super-card-glow 3s infinite alternate ease-in-out;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      z-index: 1;
+    }
+
+    .ct-finance-gem-card {
+      background: linear-gradient(135deg, #070E46 0%, #001391 52%, #0c4a6e 100%);
+      border-color: var(--bbva-accent-aqua);
+    }
+
+    .ct-finance-super-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -140%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(247, 248, 248, 0.24),
+        rgba(140, 232, 234, 0.38),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: ct-card-shine-sweep 3.8s infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes ct-card-shine-sweep {
+      0%, 60% { left: -140%; }
+      90%, 100% { left: 160%; }
+    }
+
+    @keyframes ct-super-card-glow {
+      0% {
+        box-shadow: 0 0 15px rgba(133, 200, 255, 0.35), 0 12px 28px rgba(7, 14, 70, 0.25);
+        border-color: var(--bbva-serene);
+      }
+      100% {
+        box-shadow: 0 0 30px rgba(140, 232, 234, 0.75), 0 18px 38px rgba(0, 19, 145, 0.45);
+        border-color: var(--bbva-accent-yellow);
+      }
+    }
+
+    .ct-finance-super-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--bbva-accent-yellow);
+      box-shadow: 0 0 40px rgba(255, 231, 97, 0.85), 0 20px 44px rgba(7, 14, 70, 0.48);
+      color: var(--bbva-sand);
+    }
+
+    .ct-super-info {
+      z-index: 3;
+    }
+
+    .ct-finance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bbva-accent-yellow);
+      color: var(--bbva-midnight);
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 7px;
+    }
+
+    .ct-finance-badge.ct-badge-aqua {
+      background: linear-gradient(90deg, var(--bbva-accent-aqua) 0%, var(--bbva-accent-yellow) 100%);
+    }
+
+    .ct-super-info h3 {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin: 0 0 5px;
+      color: var(--bbva-sand);
+    }
+
+    .ct-super-info p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--bbva-serene);
+      line-height: 1.45;
+    }
+
+    .ct-finance-super-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      flex-shrink: 0;
+      z-index: 3;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.42));
+      animation: ct-float-icon 3.2s ease-in-out infinite;
+      transition: transform 0.35s ease;
+    }
+
+    .ct-diamond-glow-img {
+      filter: drop-shadow(0 0 16px rgba(140, 232, 234, 0.8)) drop-shadow(0 0 28px rgba(255, 231, 97, 0.45)) !important;
+    }
+
+    @keyframes ct-float-icon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .ct-finance-super-card:hover img {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    /* Barra limpia de accesos complementarios de FIRA */
+    .ct-fira-links-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .ct-mini-doc-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      border-left: 4px solid var(--bbva-electric);
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--bbva-midnight);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .ct-mini-doc-pill:hover {
+      transform: translateY(-2px);
+      background: #F2F7FF;
+      border-color: var(--bbva-serene);
+      border-left-color: var(--ct-teal-dark);
+      color: var(--bbva-electric);
+    }
+
+    .ct-mini-doc-pill i {
+      color: var(--bbva-electric);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL Y RESPONSIVE DESIGN
+       ========================================================================== */
+    .ct-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .ct-reveal.ct-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .ct-nafin-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .ct-split-right-video,
+      .ct-split-left-video,
+      .ct-nafin-bottom-split,
+      .ct-fira-links-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ct-nafin-bento-grid,
+      .ct-trio-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .ct-finance-super-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ct-master-wrap">
+
+  <!-- ================= HERO BANNER ================= -->
+  <header class="ct-hero-banner">
+    <h1 class="ct-hero-title ct-serif-large">COMEXT</h1>
+  </header>
+
+  <!-- ================= BARRA SUPERIOR DE ACCESOS RÁPIDOS ================= -->
+  <nav class="ct-top-pillbar">
+    <div class="ct-container ct-top-pillbar-inner">
+      <a href="#garantia-bancomext" class="ct-btn ct-btn-royal">
+        <i class="fa-solid fa-ship"></i> Garantía BANCOMEXT
+      </a>
+      <a href="#garantia-nafin" class="ct-btn ct-btn-glow-special">
+        <i class="fa-solid fa-shield-halved"></i> Garantía NAFIN
+      </a>
+      <a href="#garantia-fira" class="ct-btn ct-btn-royal">
+        <i class="fa-solid fa-seedling"></i> Garantía FIRA
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       BLOQUE 1: GARANTÍA BANCOMEXT + PRESENTACIÓN 1.PDF + VIDEO TRANSPARENTE
+       ========================================================================== -->
+  <section class="ct-section-white" id="garantia-bancomext">
+    <div class="ct-container">
+      <div class="ct-split-right-video ct-reveal">
+
+        <!-- Izquierda: Definición + Visor 1.pdf + Micrositio y Manuales -->
+        <div>
+          <span class="ct-kicker-tag"><i class="fa-solid fa-earth-americas"></i> Comercio Exterior y Fomento</span>
+          <h2 class="ct-block-title ct-serif">Garantía BANCOMEXT</h2>
+          <p class="ct-block-desc">
+            Esquema mediante el cual <span class="ct-hl-blue">Bancomext</span> tiene un <span class="ct-hl-cyan">porcentaje de participación en el Riesgo</span> sobre aquellos financiamientos que BBVA otorga a sus clientes.
+          </p>
+
+          <!-- Características de las Garantías Bancomext (1.pdf) -->
+          <div class="ct-doc-viewer-card">
+            <div class="ct-doc-frame-wrap">
+              <iframe src="1.pdf#view=FitH" title="Características de las Garantías Bancomext" loading="lazy"></iframe>
+            </div>
+            <div class="ct-doc-viewer-footer">
+              <span><i class="fa-regular fa-file-pdf"></i> Características de las Garantías Bancomext</span>
+              <a href="1.pdf" target="_blank" rel="noopener" class="ct-doc-fullscreen-link">
+                Pantalla completa <i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="ct-actions-inline-bar">
+            <a href="https://bbva-academia-beyg.appspot.com/" target="_blank" rel="noopener" class="ct-btn ct-btn-royal ct-btn-periodic">
+              Micrositio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+            <!-- Reemplaza href con la carpeta de Drive de Manuales y Procesos Bancomext -->
+            <a href="#" target="_blank" rel="noopener" class="ct-manual-pill-link">
+              <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/diploma-glass.png" alt="Manuales y Procesos Bancomext">
+              <strong>Manuales y Procesos</strong>
+            </a>
+          </div>
+        </div>
+
+        <!-- Derecha: Video 1 transparente (usa comext1.mp4 o monedas.mp4 automáticamente) -->
+        <div class="ct-transparent-video-wrap">
+          <video class="ct-transparent-video" autoplay loop muted playsinline>
+            <source src="comext1.mp4" type="video/mp4">
+            <source src="monedas.mp4" type="video/mp4">
+          </video>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOQUE 2: GARANTÍA NAFIN (DIAGRAMA EJECUTIVO NATIVO + VISOR 2.PDF + DOCS)
+       ========================================================================== -->
+  <section class="ct-section-sand" id="garantia-nafin">
+    <div class="ct-container ct-reveal">
+
+      <div class="ct-nafin-top-head">
+        <div class="ct-nafin-top-text">
+          <h2 class="ct-block-title ct-serif" style="margin-bottom: 8px;">Garantía NAFIN</h2>
+          <p>
+            Esquema mediante el cual <span class="ct-hl-blue">Nacional Financiera (Nafin)</span> comparte el riesgo respecto del <span class="ct-hl-cyan">saldo insoluto</span> de los financiamientos que BBVA otorga a sus clientes.
+          </p>
+        </div>
+
+        <a href="https://bbva-academia-beyg.appspot.com/" target="_blank" rel="noopener" class="ct-btn ct-btn-royal ct-btn-periodic">
+          Micrositio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <!-- Infografía nativa del Programa para NAFIN Garantías Automáticas -->
+      <div class="ct-nafin-program-shell">
+        <div class="ct-nafin-shell-header">
+          <h3>Programa para NAFIN — Garantías Automáticas</h3>
+          <div class="ct-nafin-kpi-pills">
+            <span class="ct-kpi-badge"><i class="fa-solid fa-shield"></i> Garantía de NAFIN: 50%</span>
+            <span class="ct-kpi-badge"><i class="fa-solid fa-percent"></i> Comisión de garantía: 228 pb</span>
+          </div>
+        </div>
+
+        <div class="ct-nafin-bento-grid">
+          <div class="ct-nafin-tile">
+            <h4><i class="fa-solid fa-layer-group"></i> Segmentos Elegibles</h4>
+            <ul>
+              <li>BEyG Mediana y Empresas</li>
+              <li>Tier 1 y Segmento Corporativo</li>
+            </ul>
+          </div>
+
+          <div class="ct-nafin-tile">
+            <h4><i class="fa-solid fa-coins"></i> Monto de Crédito</h4>
+            <p>Hasta <strong>20 MDP</strong>, disponibles en créditos revolventes y amortizables.</p>
+          </div>
+
+          <div class="ct-nafin-tile">
+            <h4><i class="fa-solid fa-industry"></i> Giro y Tasa</h4>
+            <p>Empresas con actividad <strong>Industrial o Servicios</strong>. Sin tope de tasa en operaciones nuevas.</p>
+          </div>
+
+          <div class="ct-nafin-tile">
+            <h4><i class="fa-regular fa-calendar-check"></i> Plazos</h4>
+            <p>Revolventes hasta <strong>3 años</strong>; Amortizables hasta <strong>10 años</strong>.</p>
+          </div>
+
+          <div class="ct-nafin-tile">
+            <h4><i class="fa-solid fa-briefcase"></i> Destino del Crédito</h4>
+            <p>Para <strong>capital de trabajo y activos fijos</strong> <em>(no aplica pago de pasivos)</em>.</p>
+          </div>
+
+          <div class="ct-nafin-tile">
+            <h4><i class="fa-solid fa-user-shield"></i> Respaldo</h4>
+            <p>Garantías adicionales, siempre acompañado de <strong>Garantía Personal</strong>.</p>
+          </div>
+        </div>
+
+        <div class="ct-nafin-legend-note">
+          <i class="fa-solid fa-circle-info"></i>
+          <span><strong>Requisito en Propuesta Financiera (PF):</strong> Deberá incluir la leyenda <em>"Garantía de acuerdo a políticas"</em>.</span>
+        </div>
+      </div>
+
+      <!-- Fila inferior: Presentación 2.pdf + 3 Tarjetas con microilustraciones distintas -->
+      <div class="ct-nafin-bottom-split">
+        <div class="ct-doc-viewer-card ct-nafin-Bottom-Viewer">
+          <div class="ct-doc-frame-wrap" style="height: 210px;">
+            <iframe src="2.pdf#view=FitH" title="Garantías Automáticas NAFIN" loading="lazy"></iframe>
+          </div>
+          <div class="ct-doc-viewer-footer">
+            <span><i class="fa-regular fa-file-pdf"></i> Garantías Automáticas NAFIN</span>
+            <a href="2.pdf" target="_blank" rel="noopener" class="ct-doc-fullscreen-link">
+              Pantalla completa <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Reemplaza los href="#" con los enlaces de Google Drive de NAFIN -->
+        <div class="ct-trio-cards-grid">
+          <a href="#" target="_blank" rel="noopener" class="ct-direct-card">
+            <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/charts-glass.png" alt="Características esquema NAFIN">
+            <h4>Características Esquema NAFIN</h4>
+          </a>
+
+          <a href="#" target="_blank" rel="noopener" class="ct-direct-card">
+            <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/list-glass.png" alt="Manuales y Procesos NAFIN">
+            <h4>Manuales y Procesos</h4>
+          </a>
+
+          <a href="#" target="_blank" rel="noopener" class="ct-direct-card">
+            <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/official-document-glass.png" alt="Contratos, Carátulas y Anexos NAFIN">
+            <h4>Contratos, Carátulas y Anexos</h4>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOQUE 3: GARANTÍA FIRA + VIDEO TRANSPARENTE + SUPER-CARDS LUMINOSAS
+       ========================================================================== -->
+  <section class="ct-section-white" id="garantia-fira">
+    <div class="ct-container">
+      <div class="ct-split-left-video ct-reveal">
+
+        <!-- Izquierda: Segundo video transparente (usa comext2.mp4 o monedas2.mp4 automáticamente) -->
+        <div class="ct-transparent-video-wrap">
+          <video class="ct-transparent-video" autoplay loop muted playsinline>
+            <source src="comext2.mp4" type="video/mp4">
+            <source src="monedas2.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <!-- Derecha: Garantía FIRA + Super-Cards (Precios y Elegibilidad) + Accesos -->
+        <div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;">
+            <h2 class="ct-block-title ct-serif" style="margin: 0;">Garantía FIRA</h2>
+            <a href="https://bbva-academia-beyg.appspot.com/" target="_blank" rel="noopener" class="ct-btn ct-btn-royal ct-btn-periodic">
+              Micrositio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+          <p class="ct-block-desc">
+            Financiamiento dirigido al <span class="ct-hl-cyan">sector primario</span> (agricultura, ganadería, pesca, silvicultura) y <span class="ct-hl-blue">Agroindustria</span> (procesamiento de productos del sector primario).
+          </p>
+
+          <!-- 2 Super-Cards Protagonistas: Precios FIRA (3.pdf) y Criterios de Elegibilidad (4.pdf) -->
+          <div class="ct-super-stack">
+            <a href="3.pdf" target="_blank" rel="noopener" class="ct-finance-super-card">
+              <div class="ct-super-info">
+                <span class="ct-finance-badge"><i class="fa-solid fa-star"></i> Tasas y Condiciones</span>
+                <h3>Precios FIRA</h3>
+                <p>Esquema de precios, tasas de fondeo y comisiones aplicables a garantías FIRA.</p>
+              </div>
+              <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/dollar-large-glass.png" alt="Precios FIRA">
+            </a>
+
+            <a href="4.pdf" target="_blank" rel="noopener" class="ct-finance-super-card ct-finance-gem-card">
+              <div class="ct-super-info">
+                <span class="ct-finance-badge ct-badge-aqua"><i class="fa-solid fa-clipboard-check"></i> Normatividad</span>
+                <h3>Criterios de Elegibilidad FIRA</h3>
+                <p>Reglas de operación, límites en UDIS y actividades elegibles para operar con FIRA.</p>
+              </div>
+              <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/values-bbva-trader-glass.png" alt="Criterios de Elegibilidad FIRA" class="ct-diamond-glow-img">
+            </a>
+          </div>
+
+          <!-- Barra inferior limpia: Página de FIRA + Manuales + Contratos -->
+          <div class="ct-fira-links-strip">
+            <a href="https://www.fira.gob.mx" target="_blank" rel="noopener" class="ct-mini-doc-pill">
+              <span>Página Oficial FIRA</span>
+              <i class="fa-solid fa-globe"></i>
+            </a>
+
+            <a href="#" target="_blank" rel="noopener" class="ct-mini-doc-pill">
+              <span>Manuales y Procesos</span>
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+
+            <a href="#" target="_blank" rel="noopener" class="ct-mini-doc-pill">
+              <span>Contratos y Anexos</span>
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function() {
+    /* Animación Scroll Reveal idéntica a index.html */
+    const reveals = document.querySelectorAll('.ct-reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('ct-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => obs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('ct-visible'));
+    }
+  })();
+</script>
+
+</body>
+</html>
